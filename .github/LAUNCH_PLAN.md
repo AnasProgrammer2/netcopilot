@@ -74,7 +74,7 @@ A few things that make it different:
 
 Stack: Electron 32, React 19, TypeScript, Zustand, xterm.js, ssh2,
 better-sqlite3-multiple-ciphers, Claude Sonnet via a backend proxy.
-License: BSL-1.1 (free for personal use, source available).
+License: GPL-3.0 (open source, free for any use).
 
 Downloads (Mac/Win/Linux): https://github.com/AnasProgrammer2/netcopilot/releases
 
@@ -135,7 +135,7 @@ It's called **NetCopilot**. The AI agent inside is called **ARIA**.
 - Auto-Watch: detects errors in terminal output and pulses a red badge even
   when the AI panel is closed
 - Encrypted database (SQLCipher AES-256) + master password
-- Free, source-available (BSL-1.1)
+- Free and open source (GPL-3.0)
 
 **What it does NOT do (yet):**
 - SFTP browser (next on roadmap)
@@ -185,7 +185,7 @@ blocks "reload", "rm -rf", "shutdown" and similar across every platform.
 ✦ Linux & Windows servers
 
 Mac (Intel + Apple Silicon), Windows 10/11, Linux AppImage.
-Free, source-available (BSL-1.1).
+Free and open source (GPL-3.0).
 ```
 
 **Maker comment (post immediately):**
@@ -257,7 +257,7 @@ if it tries to mutate state in Troubleshoot Mode.
 • Credentials via Electron safeStorage → OS keychain
 • Claude Sonnet (via backend proxy for rate limiting)
 
-Free. Source-available (BSL-1.1).
+Free and open source (GPL-3.0).
 ```
 
 ```
@@ -295,7 +295,7 @@ What it has today:
 • Three safety modes (read-only enforced server-side)
 • Multi-session correlation
 • Encrypted local database (SQLCipher AES-256)
-• Free, source-available
+• Free and open source (GPL-3.0)
 
 If you're a network engineer, DevOps, or SRE — I'd love your feedback.
 

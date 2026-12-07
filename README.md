@@ -15,7 +15,7 @@
   <a href="https://github.com/AnasProgrammer2/netcopilot/releases"><img src="https://img.shields.io/github/downloads/AnasProgrammer2/netcopilot/total?style=flat-square&color=22c55e&labelColor=1a1625" alt="Downloads" /></a>
   <a href="https://github.com/AnasProgrammer2/netcopilot/stargazers"><img src="https://img.shields.io/github/stars/AnasProgrammer2/netcopilot?style=flat-square&color=f59e0b&labelColor=1a1625" alt="Stars" /></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-64748b?style=flat-square&labelColor=1a1625" alt="macOS, Windows, Linux" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-BSL--1.1-3b82f6?style=flat-square&labelColor=1a1625" alt="License: BSL 1.1" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3b82f6?style=flat-square&labelColor=1a1625" alt="License: GPL-3.0" /></a>
 </p>
 
 <p align="center">
@@ -210,7 +210,7 @@ With your own provider, requests go straight from the app to that provider or se
 | Change plans with device-side rollback | ✅ | — | — | — |
 | Bring your own AI key or a local model | ✅ | — | — | — |
 | Session logs | ✅ | Pro | ✅ | ✅ |
-| Source available | ✅ | — | — | ✅ |
+| Open source | ✅ | — | — | ✅ |
 
 Need cloud sync across devices or mobile apps? Termius does that well, and NetCopilot doesn't (yet). NetCopilot is built for the engineer at the desk with a console cable and a production network to look after.
 
@@ -300,18 +300,13 @@ Bug reports, vendor playbooks and pull requests are welcome. Start with [CONTRIB
 
 ## License
 
-**Business Source License 1.1** — the source is fully visible, so you can verify NetCopilot never exfiltrates your credentials, configs or keys.
+NetCopilot is open source under the **[GNU General Public License v3.0](./LICENSE)**.
 
-| | |
-|:---|:---|
-| Read and learn from the code | ✅ Free |
-| Personal use | ✅ Free, unlimited |
-| Academic and research use | ✅ Free |
-| Internal evaluation | ✅ Free |
-| Commercial use | License required — [support@netcopilot.app](mailto:support@netcopilot.app) |
-| Change date | January 1, 2029 → Apache 2.0 |
+- **Use it anywhere** — at home, at work, in your company's NOC. No license fee, no seat count.
+- **Read, audit and build it yourself** — so you can verify NetCopilot never exfiltrates your credentials, configs or keys.
+- **Modify and share it** — if you distribute a modified version, it stays under GPL-3.0 with its source available.
 
-See [LICENSE](./LICENSE) for the full text.
+The hosted ARIA service (the NetCopilot API behind a NetCopilot license) is a separate, paid service and isn't part of this repository. ARIA works without it, with your own AI provider key or a local model.
 
 ## Acknowledgments
 

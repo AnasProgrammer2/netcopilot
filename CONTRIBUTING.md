@@ -87,4 +87,4 @@ This is one of the highest-leverage contributions you can make.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the same [BSL-1.1 license](./LICENSE) that covers the rest of the project.
+By contributing, you agree that your contributions will be licensed under the same [GPL-3.0 license](./LICENSE) that covers the rest of the project.
