@@ -421,6 +421,7 @@ COMMON ROOT CAUSES:
 DIAGNOSTIC FLOW: test security-policy-match → counters global → packet-diag → session table`,
 
     'mikrotik': `PLATFORM: MikroTik RouterOS (v6/v7) — RouterBOARD/CHR
+PAGING: RouterOS has no "terminal length 0". Add "without-paging" to print commands with long output (e.g. /ip route print without-paging).
 SIGNATURE COMMANDS:
   • /system resource print | /system health print | /system routerboard print
   • /interface print stats | /interface monitor-traffic [iface]

@@ -41,7 +41,8 @@ const RULES: Rule[] = [
   { type: 'fortios',     patterns: [/FortiOS|FortiGate/i] },
 
   // ── MikroTik ─────────────────────────────────────────────────────────────────
-  { type: 'mikrotik',    patterns: [/MikroTik|RouterOS/i] },
+  // The prompt "[admin@MikroTik] >" identifies RouterOS even when the banner is off.
+  { type: 'mikrotik',    patterns: [/MikroTik|RouterOS/i, /^\[[^\]@\s]+@[^\]]+\]\s*(?:\/[^>\n]*)?>/m] },
 
   // ── Nokia (SROS) ─────────────────────────────────────────────────────────────
   { type: 'nokia-sros',  patterns: [/TiMOS|Nokia.*Service Router|SROS/i] },
@@ -89,6 +90,32 @@ export function detectDeviceType(rawOutput: string): DeviceType | null {
  * The response should then be passed back to detectDeviceType().
  */
 export const PROBE_COMMAND = 'show version'
+
+/**
+ * The command that turns off output paging for this session, or null when
+ * the platform has none — or none that is safe to send blind. Only sent once
+ * the device type is known: a command the device doesn't understand shows up
+ * in the user's terminal as an error (RouterOS: "bad command name length").
+ *
+ * No command: MikroTik (paging is per command, `print without-paging`),
+ * FortiOS and F5 (their switches change saved settings), Linux, Windows and
+ * anything unidentified. ARIA's pager handling covers what still pages.
+ */
+export function pagingCommandFor(deviceType: DeviceType | undefined): string | null {
+  switch (deviceType) {
+    case 'cisco-ios':
+    case 'cisco-iosxe':
+    case 'cisco-nxos':
+    case 'arista-eos':   return 'terminal length 0'
+    case 'cisco-asa':    return 'terminal pager 0'
+    case 'junos':        return 'set cli screen-length 0'
+    case 'panos':        return 'set cli pager off'
+    case 'huawei-vrp':   return 'screen-length 0 temporary'
+    case 'nokia-sros':   return 'environment no more'
+    case 'hp-procurve':  return 'no page'
+    default:             return null
+  }
+}
 
 /**
  * Human-readable label for each device type (used in toast notifications).

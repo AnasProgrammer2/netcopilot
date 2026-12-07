@@ -8,7 +8,7 @@ import { Search, X, ChevronUp, ChevronDown, Copy, Clipboard, Eraser } from 'luci
 import { toast } from 'sonner'
 import { Session } from '../../types'
 import { useAppStore } from '../../store'
-import { detectDeviceType, PROBE_COMMAND, DEVICE_LABELS } from '../../lib/deviceDetector'
+import { detectDeviceType, PROBE_COMMAND, DEVICE_LABELS, pagingCommandFor } from '../../lib/deviceDetector'
 import { PasswordPrompt } from '../dialogs/PasswordPrompt'
 import { TerminalHighlighter } from '../../lib/highlighter'
 import type { TerminalSettings, ConnectionSettings } from '../../store'
@@ -726,6 +726,14 @@ export function TerminalTab({ session }: Props): JSX.Element {
                 description: conn.host,
                 duration: 4000,
               })
+
+              // Paging is only switched off once we know which command the device takes.
+              const paging = pagingCommandFor(resolved)
+              if (paging) {
+                const data = paging + '\r'
+                if (conn.protocol === 'ssh') window.api.ssh.send(session.id, data)
+                else                         window.api.telnet.send(session.id, data)
+              }
             }
 
             // Phase 1: analyse banner after 2.5s
@@ -746,20 +754,11 @@ export function TerminalTab({ session }: Props): JSX.Element {
             }, 2500)
           }
 
-          // Auto-disable paging so ARIA gets full output without --More-- prompts
-          const resolvedDt = conn.deviceType === 'auto' ? 'generic' : conn.deviceType
-          const pagingCmd = (() => {
-            const dt = resolvedDt
-            if (conn.protocol === 'serial') return null
-            if (dt?.startsWith('cisco') || dt === 'generic') return 'terminal length 0'
-            if (dt === 'junos')      return 'set cli screen-length 0'
-            if (dt === 'arista-eos') return 'terminal length 0'
-            if (dt === 'huawei-vrp') return 'screen-length 0 temporary'
-            if (dt === 'nokia-sros') return 'environment no more'
-            if (dt === 'hp-procurve') return 'no page'
-            if (dt === 'linux' || dt === 'windows') return null
-            return 'terminal length 0'
-          })()
+          // Auto-disable paging so ARIA gets full output without --More-- prompts.
+          // An 'auto' device gets it after detection (above), never a guess.
+          const pagingCmd = conn.protocol === 'serial' || conn.deviceType === 'auto'
+            ? null
+            : pagingCommandFor(conn.deviceType)
 
           const startupCmds = [
             ...(pagingCmd ? [pagingCmd] : []),
@@ -780,7 +779,7 @@ export function TerminalTab({ session }: Props): JSX.Element {
           }
 
           // Enable password auto-login for Cisco devices
-          if (conn.enablePassword && resolvedDt?.startsWith('cisco')) {
+          if (conn.enablePassword && conn.deviceType?.startsWith('cisco')) {
             enableStateRef.current = 'waiting-prompt'
           } else {
             enableStateRef.current = 'idle'

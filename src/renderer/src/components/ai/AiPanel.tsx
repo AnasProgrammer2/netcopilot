@@ -294,12 +294,14 @@ export function AiPanel({ activeSession, splitSession, allSessions, getTerminalC
       // Covered:
       //   • Cisco / Junos / Arista:  --More--, <--- More --->, ---- More ----
       //   • Huawei / Nokia:          ---- More ----, Press 'Q' to quit
+      //   • MikroTik RouterOS:       -- [Q quit|D dump|down]
       //   • Linux less / more:        :, lines N-M, (END), Press SPACE to continue
       //   • Generic:                  Press any key, Press RETURN to continue
       const MORE_PATTERN = new RegExp(
         [
           '--\\s*[Mm]ore\\s*--',
           '<---\\s*More\\s*--->',
+          '--\\s*\\[Q quit\\|D dump\\|down\\]',
           '----+\\s*More\\s*----+',
           'Press\\s+(?:SPACE|any\\s+key|RETURN|<space>|\\[space\\])\\s+(?:to\\s+continue|for\\s+more)?',
           '\\(END\\)',
